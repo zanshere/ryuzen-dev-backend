@@ -11,7 +11,7 @@ export default function Welcome() {
             const startTime = Date.now();
 
             try {
-                const response = await fetch(imageUrl, { method: 'HEAD' });
+                await fetch(imageUrl, { method: 'HEAD' });
                 const endTime = Date.now();
                 const duration = endTime - startTime;
 
@@ -26,7 +26,7 @@ export default function Welcome() {
                     setConnectionSpeed('slow');
                     setRedirectMessage('Slow connection detected. Please wait...');
                 }
-            } catch (error) {
+            } catch {
                 // Fallback jika test gagal
                 setConnectionSpeed('medium');
                 setRedirectMessage('Redirecting to application...');
